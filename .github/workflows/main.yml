@@ -41,10 +41,15 @@ jobs:
           pip install --upgrade pip setuptools wheel
           pip install Cython==0.29.36 buildozer==1.5.0
 
+     
       - name: Build Android APK
         working-directory: AURAcalendar_Python
         run: |
-          ../.venv/bin/buildozer android debug
+          source ../.venv/bin/activate
+          which cython
+          cython --version
+          buildozer android debug
+
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
